@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Locks the square display size so it fits perfectly in the lenses -->
+  <meta name="viewport" content="width=600, height=600, initial-scale=1.0, user-scalable=no">
+  <title>My First App</title>
+  <style>
+    body {
+      width: 600px;
+      height: 600px;
+      margin: 0;
+      background-color: #000000; /* Pure black becomes invisible/transparent */
+      color: #ffffff;            /* High-contrast white for readability */
+      font-family: sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;          /* Disables scrolling */
+    }
+    h1 {
+      font-size: 24px;           /* Large text so it's easy to read in-lens */
+    }
+    /* This rule explicitly forces a bright blue outline when highlighted */
+    .focusable:focus {
+      outline: none;
+      border-color: #00d4ff;
+      box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+      background-color: #222222;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Hello World</h1>
+
+  <!-- The class helps us identify interactive elements -->
+  <button class="focusable" id="myButton">Click Me</button>
+
+  <script>
+    // 1. D-Pad button configuration for glasses translation
+    const DPAD = {
+      UP: 'ArrowUp', DOWN: 'ArrowDown',
+      LEFT: 'ArrowLeft', RIGHT: 'ArrowRight',
+      SELECT: 'Enter'
+    };
+
+    const button = document.getElementById('myButton');
+
+    // 2. Action logic when the user selects/clicks the button
+    button.addEventListener('click', () => {
+      alert('Action triggered via gesture!');
+    });
+
+    // 3. Listener to catch physical swipes (Arrow keys) and pinches (Enter)
+    document.addEventListener('keydown', function(e) {
+      switch (e.key) {
+        case DPAD.UP:
+        case DPAD.LEFT:
+        case DPAD.DOWN:
+        case DPAD.RIGHT:
+          // Moves focus directly to our button
+          button.focus(); 
+          break;
+        case DPAD.SELECT:
+          // Activates the focused element if the user taps/pinches
+          if (document.activeElement === button) {
+            button.click();
+          }
+          break;
+        default: return;
+      }
+      e.preventDefault(); // Prevents layout shifting in the lens display
+    });
+
+    // 4. Automatically highlight the button when the app opens
+    window.addEventListener('DOMContentLoaded', () => {
+      button.focus();
+    });
+  </script>
+
+</body>
+</html>
